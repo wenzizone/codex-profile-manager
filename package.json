@@ -1,0 +1,69 @@
+{
+  "name": "codex-profile-manager",
+  "displayName": "Codex Profile Manager",
+  "description": "Manage and switch between Codex profiles in VS Code, each with its own CODEX_HOME.",
+  "version": "0.1.1",
+  "publisher": "wenzizone",
+  "license": "MIT",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/wenzizone/codex-profile-manager.git"
+  },
+  "engines": {
+    "vscode": "^1.96.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./out/src/extension.js",
+  "extensionKind": [
+    "ui"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    },
+    "virtualWorkspaces": false
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "codexProfiles.add",
+        "title": "Codex Profiles: Add Profile"
+      },
+      {
+        "command": "codexProfiles.switch",
+        "title": "Codex Profiles: Switch Profile"
+      },
+      {
+        "command": "codexProfiles.remove",
+        "title": "Codex Profiles: Remove Profile"
+      },
+      {
+        "command": "codexProfiles.status",
+        "title": "Codex Profiles: Show Status"
+      },
+      {
+        "command": "codexProfiles.restore",
+        "title": "Codex Profiles: Restore Original Configuration"
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "watch": "tsc -w -p .",
+    "test": "npm run compile && node --test out/test/*.test.js",
+    "vscode:prepublish": "npm run compile",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.0",
+    "@types/vscode": "1.96.0",
+    "@vscode/vsce": "^3.9.1",
+    "typescript": "^5.9.3"
+  }
+}
